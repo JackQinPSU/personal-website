@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmarking Tools — LLM Benchmarking Resource Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="page">
+        <div class="wrap">
+            <header class="site-header rv">
+                <a class="nl" href="/"><span class="bk" aria-hidden="true">←</span>qishu qin</a>
+                <nav aria-label="Guide">
+                    <a class="nl" href="/guide/">start here</a>
+                    <a class="nl" href="/guide/benchmarking-tools/" aria-current="page">1 · tools</a>
+                    <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
+                    <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
+                    <a class="nl" href="/guide/glossary/">glossary</a>
+                </nav>
+            </header>
+
+            <article id="main">
+                <div class="post-head rv" style="--i: 1">
+                    <nav class="crumbs mono label" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">home</a></li>
+                            <li><a href="/guide/">guide</a></li>
+                            <li aria-current="page">1 · benchmarking tools</li>
+                        </ol>
+                    </nav>
+                    <p class="mono label">section 1 of 3</p>
+                    <h1 class="headline">Benchmarking Tools</h1>
+                    <p class="lede">This section covers two tools for running benchmarks. The vLLM Benchmark CLI is for running online and offline benchmarks, configuring datasets, and measuring performance. NVIDIA AIPerf is for testing inference servers under different workloads and request rates.</p>
+                </div>
+
+                <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
+                    <a href="/guide/">Start here</a>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/" aria-current="page">1 — Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="#vllm-benchmark-cli">1.1 vLLM Benchmark CLI</a></li>
+                                <li><a href="#nvidia-aiperf">1.2 NVIDIA AIPerf</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/monitoring-profiling/">2 — Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="/guide/monitoring-profiling/#vllm-production-metrics">2.1 vLLM Production Metrics</a></li>
+                                <li><a href="/guide/monitoring-profiling/#nsight-systems">2.2 NVIDIA Nsight Systems User Guide</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/analysis-troubleshooting/">3 — Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">3.1 NVIDIA LLM Benchmarking Metrics</a></li>
+                                <li><a href="/guide/analysis-troubleshooting/#vllm-forum">3.2 vLLM Community Forum</a></li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <a href="/guide/glossary/">Glossary</a>
+                </nav>
+
+                <div class="prose rv" style="--i: 3">
+                    <section class="resource" id="vllm-benchmark-cli" aria-labelledby="vllm-benchmark-cli-title">
+                        <h2 id="vllm-benchmark-cli-title">1.1 vLLM Benchmark CLI</h2>
+                        <dl class="facts">
+                            <dt>publisher</dt><dd>vLLM project (official documentation)</dd>
+                            <dt>url</dt><dd><a href="https://docs.vllm.ai/en/stable/benchmarking/cli/" target="_blank" rel="noopener noreferrer">docs.vllm.ai/en/stable/benchmarking/cli/</a></dd>
+                            <dt>type</dt><dd>Reference documentation</dd>
+                            <dt>use it for</dt><dd>Running online and offline benchmarks, configuring datasets, and measuring performance</dd>
+                            <dt>checked</dt><dd>December 4, 2026</dd>
+                        </dl>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Benchmark <a class="term" href="/guide/glossary/#cli">CLI</a> page in the official vLLM documentation is a great resource for students who already know how to serve models locally but don’t know where to get started with performance <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>. This official guide includes benchmark commands, supported <a class="term" href="/guide/glossary/#dataset">datasets</a>, example results, and explanations of the measurements. It covers <a class="term" href="/guide/glossary/#online-benchmark">online benchmarks</a> and <a class="term" href="/guide/glossary/#offline-benchmark">offline</a> <a class="term" href="/guide/glossary/#throughput">throughput</a> tests, with subcategories like results visualization, custom datasets, and benchmarking for specific AI model architectures. For students running their own server, the Online Benchmark section is the most helpful starting point. The examples show how to send requests with <code>vllm bench serve</code> and read measurements like request throughput and <a class="term" href="/guide/glossary/#ttft">TTFT</a> (Time to First Token).</p>
+                    </section>
+
+                    <section class="resource" id="nvidia-aiperf" aria-labelledby="nvidia-aiperf-title">
+                        <h2 id="nvidia-aiperf-title">1.2 NVIDIA AIPerf</h2>
+                        <dl class="facts">
+                            <dt>publisher</dt><dd>NVIDIA (official documentation)</dd>
+                            <dt>url</dt><dd><a href="https://docs.nvidia.com/aiperf/latest/getting-started/profiling-with-ai-perf" target="_blank" rel="noopener noreferrer">docs.nvidia.com/aiperf/latest/getting-started/profiling-with-ai-perf</a></dd>
+                            <dt>type</dt><dd>Tutorial</dd>
+                            <dt>use it for</dt><dd>Testing inference servers under different workloads and request rates</dd>
+                            <dt>checked</dt><dd>December 4, 2026</dd>
+                        </dl>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#aiperf">AIPerf</a> page is a tutorial from NVIDIA that teaches readers how they can use AIPerf (an <a class="term" href="/guide/glossary/#open-source">open-source</a> performance benchmarking tool for measuring the speed, <a class="term" href="/guide/glossary/#latency">latency</a>, and <a class="term" href="/guide/glossary/#throughput">throughput</a> of AI model <a class="term" href="/guide/glossary/#inference">inference</a> workloads, developed and maintained by NVIDIA). It is a great tool for looking up proper code syntax and getting a quick start on benchmarking your own local AI. Students running the server can use the code example covered on the website to measure things like Request Latency, <a class="term" href="/guide/glossary/#ttft">TTFT</a> (Time to First Token), <a class="term" href="/guide/glossary/#itl">Inter-Token Latency</a>, Output <a class="term" href="/guide/glossary/#token">Token</a> Count, and Request Throughput in avg, min, max, <a class="term" href="/guide/glossary/#percentile">p99</a> (the value that 99% of requests are at or below), and p50. They can copy the code and adjust things like <a class="term" href="/guide/glossary/#request-rate">request rate</a>, request count, and mean output tokens.</p>
+                    </section>
+                </div>
+
+                <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
+                    <a class="btn" href="/guide/"><span class="arr" aria-hidden="true">←</span>start here</a>
+                    <a class="btn" href="/guide/monitoring-profiling/">2 · monitoring and profiling<span class="arr" aria-hidden="true">→</span></a>
+                </nav>
+            </article>
+
+            <footer class="site-footer mono">
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <a class="btn btn--ghost" href="#main">↑ top</a>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+    <script src="/js/glossary.js"></script>
+</body>
+</html>

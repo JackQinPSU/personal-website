@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossary — LLM Benchmarking Resource Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="page">
+        <div class="wrap">
+            <header class="site-header rv">
+                <a class="nl" href="/"><span class="bk" aria-hidden="true">←</span>qishu qin</a>
+                <nav aria-label="Guide">
+                    <a class="nl" href="/guide/">start here</a>
+                    <a class="nl" href="/guide/benchmarking-tools/">1 · tools</a>
+                    <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
+                    <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
+                    <a class="nl" href="/guide/glossary/" aria-current="page">glossary</a>
+                </nav>
+            </header>
+
+            <article id="main">
+                <div class="post-head rv" style="--i: 1">
+                    <nav class="crumbs mono label" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">home</a></li>
+                            <li><a href="/guide/">guide</a></li>
+                            <li aria-current="page">glossary</li>
+                        </ol>
+                    </nav>
+                    <h1 class="headline">Glossary</h1>
+                    <p class="lede">Technical terms used in this guide. Highlighted terms on the other pages show these definitions when you hover over or tab to them.</p>
+                </div>
+
+                <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
+                    <a href="/guide/">Start here</a>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/">1 — Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="/guide/benchmarking-tools/#vllm-benchmark-cli">1.1 vLLM Benchmark CLI</a></li>
+                                <li><a href="/guide/benchmarking-tools/#nvidia-aiperf">1.2 NVIDIA AIPerf</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/monitoring-profiling/">2 — Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="/guide/monitoring-profiling/#vllm-production-metrics">2.1 vLLM Production Metrics</a></li>
+                                <li><a href="/guide/monitoring-profiling/#nsight-systems">2.2 NVIDIA Nsight Systems User Guide</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/analysis-troubleshooting/">3 — Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">3.1 NVIDIA LLM Benchmarking Metrics</a></li>
+                                <li><a href="/guide/analysis-troubleshooting/#vllm-forum">3.2 vLLM Community Forum</a></li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <a href="/guide/glossary/" aria-current="page">Glossary</a>
+                </nav>
+
+                <div class="prose rv" style="--i: 3">
+                    <dl class="glossary">
+                        <dt id="aiperf">AIPerf</dt>
+                        <dd>NVIDIA’s open-source tool for benchmarking AI inference servers. It sends requests to a server and reports latency and throughput.</dd>
+
+                        <dt id="benchmark">Benchmark</dt>
+                        <dd>A repeatable test that measures how fast a system runs under a fixed workload, so results can be compared across settings or hardware.</dd>
+
+                        <dt id="cli">CLI (command-line interface)</dt>
+                        <dd>A program you control by typing commands in a terminal instead of clicking in a window.</dd>
+
+                        <dt id="cpu">CPU (host)</dt>
+                        <dd>The computer’s main processor. In GPU computing it is often called the “host,” and the GPU is the “device.”</dd>
+
+                        <dt id="cuda">CUDA</dt>
+                        <dd>NVIDIA’s platform for running general-purpose programs, such as LLMs, on NVIDIA GPUs.</dd>
+
+                        <dt id="cuda-kernel">CUDA kernel</dt>
+                        <dd>A function that runs on the GPU, split across thousands of threads in parallel. An LLM runs many kernels for every token it generates.</dd>
+
+                        <dt id="dataset">Dataset (benchmarking)</dt>
+                        <dd>The set of prompts a benchmark sends to the model. Different datasets have different prompt and output lengths, which changes the results.</dd>
+
+                        <dt id="e2e-latency">End-to-end (E2E) request latency</dt>
+                        <dd>The total time from sending a request to receiving the last token of the response. It equals TTFT plus the time spent generating the rest of the tokens.</dd>
+
+                        <dt id="gpu">GPU (graphics processing unit)</dt>
+                        <dd>A processor that runs many calculations at once. LLMs are served on GPUs because generating text takes large amounts of parallel math.</dd>
+
+                        <dt id="histogram">Histogram</dt>
+                        <dd>A count of how many measurements fall into each range of values, for example how many requests took 0–100 ms, 100–200 ms, and so on.</dd>
+
+                        <dt id="inference">Inference</dt>
+                        <dd>Running a trained model to produce output, as opposed to training it. Serving an LLM is an inference workload.</dd>
+
+                        <dt id="itl">ITL (inter-token latency)</dt>
+                        <dd>The average time between tokens after the first one. NVIDIA treats it as the same measurement as TPOT.</dd>
+
+                        <dt id="kv-cache">KV cache</dt>
+                        <dd>GPU memory where the model stores the attention “keys” and “values” of earlier tokens, so it does not recompute them for every new token. When it fills up, requests must wait.</dd>
+
+                        <dt id="latency">Latency</dt>
+                        <dd>How long a single request takes to get a response. Lower is better.</dd>
+
+                        <dt id="llm">LLM (large language model)</dt>
+                        <dd>An AI model trained on large amounts of text to generate text, such as Llama or Qwen.</dd>
+
+                        <dt id="nixl">NIXL</dt>
+                        <dd>NVIDIA Inference Xfer Library: a library that moves KV cache data between GPUs or machines. It matters only when a model is served across several GPUs or servers.</dd>
+
+                        <dt id="nsight-systems">Nsight Systems</dt>
+                        <dd>NVIDIA’s profiler that records CPU and GPU activity and shows it on one timeline. It is one tool in the larger NVIDIA Nsight suite.</dd>
+
+                        <dt id="offline-benchmark">Offline benchmark</dt>
+                        <dd>A benchmark that runs the model directly inside one program, with no server, to measure its maximum processing speed.</dd>
+
+                        <dt id="online-benchmark">Online benchmark</dt>
+                        <dd>A benchmark that sends requests to a running server over the network, the way real users would.</dd>
+
+                        <dt id="open-source">Open source</dt>
+                        <dd>Software whose source code is public and free to use, read, and change.</dd>
+
+                        <dt id="percentile">p50 / p99 (percentiles)</dt>
+                        <dd>p50 is the median: half of the requests are at or below this value. p99 is the value that 99% of requests are at or below, so it shows near-worst-case behavior.</dd>
+
+                        <dt id="profiling">Profiling</dt>
+                        <dd>Recording where a program spends its time, to find the parts that make it slow.</dd>
+
+                        <dt id="request-rate">Request rate</dt>
+                        <dd>How many new requests a benchmark sends per second. Raising it shows how the server behaves under heavier load.</dd>
+
+                        <dt id="sparse-attention">Sparse attention</dt>
+                        <dd>A way of computing attention that looks at only some earlier tokens instead of all of them, to save memory and time.</dd>
+
+                        <dt id="throughput">Throughput</dt>
+                        <dd>How much work a server finishes per second, measured in requests per second or tokens per second. Higher is better.</dd>
+
+                        <dt id="token">Token</dt>
+                        <dd>A small piece of text, often part of a word, that a model reads or writes one at a time.</dd>
+
+                        <dt id="tpot">TPOT (time per output token)</dt>
+                        <dd>The average time to generate each output token after the first. vLLM reports it next to ITL; NVIDIA treats the two as the same.</dd>
+
+                        <dt id="ttft">TTFT (time to first token)</dt>
+                        <dd>The time from sending a request until the first token of the response arrives. It includes waiting in the queue and processing the prompt.</dd>
+
+                        <dt id="vllm">vLLM</dt>
+                        <dd>An open-source engine for serving LLMs. It runs a model behind an HTTP API so other programs can send it requests.</dd>
+
+                        <dt id="vulkan">Vulkan</dt>
+                        <dd>A graphics API used for 3D rendering in games and visual apps. It is not used for serving LLMs.</dd>
+                    </dl>
+                </div>
+
+                <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
+                    <a class="btn" href="/guide/analysis-troubleshooting/"><span class="arr" aria-hidden="true">←</span>3 · analysis and troubleshooting</a>
+                    <a class="btn" href="/guide/">back to start<span class="arr" aria-hidden="true">→</span></a>
+                </nav>
+            </article>
+
+            <footer class="site-footer mono">
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <a class="btn btn--ghost" href="#main">↑ top</a>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+</body>
+</html>

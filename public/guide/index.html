@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Benchmarking Resource Guide — Qishu (Jack) Qin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="page">
+        <div class="wrap">
+            <header class="site-header rv">
+                <a class="nl" href="/"><span class="bk" aria-hidden="true">←</span>qishu qin</a>
+                <nav aria-label="Guide">
+                    <a class="nl" href="/guide/" aria-current="page">start here</a>
+                    <a class="nl" href="/guide/benchmarking-tools/">1 · tools</a>
+                    <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
+                    <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
+                    <a class="nl" href="/guide/glossary/">glossary</a>
+                </nav>
+            </header>
+
+            <article id="main">
+                <div class="post-head rv" style="--i: 1">
+                    <nav class="crumbs mono label" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">home</a></li>
+                            <li aria-current="page">guide</li>
+                        </ol>
+                    </nav>
+                    <p class="mono label">ENGL 202 · internet resource guide</p>
+                    <h1 class="headline">LLM Benchmarking Resource Guide</h1>
+                    <p class="lede">Six online resources for students who already know how to serve LLMs locally but have little experience with performance benchmarking.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn--solid" href="/guide/benchmarking-tools/">begin with section 1<span class="arr" aria-hidden="true">→</span></a>
+                        <a class="btn" href="#contents">see contents</a>
+                    </div>
+                </div>
+
+                <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
+                    <a href="/guide/" aria-current="page">Start here</a>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/">1 — Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="/guide/benchmarking-tools/#vllm-benchmark-cli">1.1 vLLM Benchmark CLI</a></li>
+                                <li><a href="/guide/benchmarking-tools/#nvidia-aiperf">1.2 NVIDIA AIPerf</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/monitoring-profiling/">2 — Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="/guide/monitoring-profiling/#vllm-production-metrics">2.1 vLLM Production Metrics</a></li>
+                                <li><a href="/guide/monitoring-profiling/#nsight-systems">2.2 NVIDIA Nsight Systems User Guide</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/analysis-troubleshooting/">3 — Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">3.1 NVIDIA LLM Benchmarking Metrics</a></li>
+                                <li><a href="/guide/analysis-troubleshooting/#vllm-forum">3.2 vLLM Community Forum</a></li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <a href="/guide/glossary/">Glossary</a>
+                </nav>
+
+                <div class="prose rv" style="--i: 3">
+                    <h2 id="purpose">Purpose</h2>
+                    <p class="todo">TO WRITE: what this guide helps readers do, and why benchmarking matters once a model is already running locally.</p>
+
+                    <h2 id="audience">Who this guide is for</h2>
+                    <p>This guide is for students who already know how to serve <a class="term" href="/guide/glossary/#llm">LLMs</a> locally but have little experience with performance <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>.</p>
+                    <p class="todo">TO WRITE: what readers are assumed to know already (for example, starting a vLLM server), and what they do not need to know.</p>
+
+                    <h2 id="how-to-use">How to use this guide</h2>
+                    <p class="todo">TO WRITE: a suggested reading order, and how the pages work: the contents list, the highlighted terms that show definitions on hover or keyboard focus, and the glossary.</p>
+
+                    <h2 id="contents">Contents</h2>
+                    <ol class="guide-contents">
+                        <li>
+                            <a href="/guide/benchmarking-tools/">Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="/guide/benchmarking-tools/#vllm-benchmark-cli">vLLM Benchmark CLI</a>: running online and offline benchmarks, configuring datasets, and measuring performance.</li>
+                                <li><a href="/guide/benchmarking-tools/#nvidia-aiperf">NVIDIA AIPerf</a>: testing inference servers under different workloads and request rates.</li>
+                            </ol>
+                        </li>
+                        <li>
+                            <a href="/guide/monitoring-profiling/">Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="/guide/monitoring-profiling/#vllm-production-metrics">vLLM Production Metrics</a>: monitoring KV cache utilization, request queues, latency, and server performance.</li>
+                                <li><a href="/guide/monitoring-profiling/#nsight-systems">NVIDIA Nsight Systems User Guide</a>: profiling GPU execution, CUDA kernels, and CPU–GPU interactions.</li>
+                            </ol>
+                        </li>
+                        <li>
+                            <a href="/guide/analysis-troubleshooting/">Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">NVIDIA LLM Benchmarking Metrics</a>: understanding TTFT, ITL, throughput, and other inference performance measurements.</li>
+                                <li><a href="/guide/analysis-troubleshooting/#vllm-forum">vLLM Community Forum</a>: finding solutions to performance problems and discussing benchmarking results with other developers.</li>
+                            </ol>
+                        </li>
+                    </ol>
+
+                    <h2 id="sources">How these resources were chosen</h2>
+                    <p class="todo">TO WRITE: selection criteria (accurate, unbiased, comprehensive, appropriately technical, current, clear), and a note that most sources come from vLLM and NVIDIA themselves.</p>
+
+                    <h2 id="author">About the author</h2>
+                    <p class="todo">TO WRITE: who made this guide and how to contact you.</p>
+                </div>
+
+                <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
+                    <a class="btn" href="/"><span class="arr" aria-hidden="true">←</span>home</a>
+                    <a class="btn" href="/guide/benchmarking-tools/">1 · benchmarking tools<span class="arr" aria-hidden="true">→</span></a>
+                </nav>
+            </article>
+
+            <footer class="site-footer mono">
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <a class="btn btn--ghost" href="#main">↑ top</a>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+    <script src="/js/glossary.js"></script>
+</body>
+</html>

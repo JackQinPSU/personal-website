@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Monitoring and Profiling — LLM Benchmarking Resource Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="page">
+        <div class="wrap">
+            <header class="site-header rv">
+                <a class="nl" href="/"><span class="bk" aria-hidden="true">←</span>qishu qin</a>
+                <nav aria-label="Guide">
+                    <a class="nl" href="/guide/">start here</a>
+                    <a class="nl" href="/guide/benchmarking-tools/">1 · tools</a>
+                    <a class="nl" href="/guide/monitoring-profiling/" aria-current="page">2 · monitoring</a>
+                    <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
+                    <a class="nl" href="/guide/glossary/">glossary</a>
+                </nav>
+            </header>
+
+            <article id="main">
+                <div class="post-head rv" style="--i: 1">
+                    <nav class="crumbs mono label" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">home</a></li>
+                            <li><a href="/guide/">guide</a></li>
+                            <li aria-current="page">2 · monitoring and profiling</li>
+                        </ol>
+                    </nav>
+                    <p class="mono label">section 2 of 3</p>
+                    <h1 class="headline">Performance Monitoring and Profiling</h1>
+                    <p class="lede">This section covers two resources for performance monitoring and profiling. vLLM Production Metrics is for monitoring KV cache utilization, request queues, latency, and server performance. The NVIDIA Nsight Systems User Guide is for profiling GPU execution, CUDA kernels, and CPU–GPU interactions.</p>
+                </div>
+
+                <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
+                    <a href="/guide/">Start here</a>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/">1 — Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="/guide/benchmarking-tools/#vllm-benchmark-cli">1.1 vLLM Benchmark CLI</a></li>
+                                <li><a href="/guide/benchmarking-tools/#nvidia-aiperf">1.2 NVIDIA AIPerf</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/monitoring-profiling/" aria-current="page">2 — Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="#vllm-production-metrics">2.1 vLLM Production Metrics</a></li>
+                                <li><a href="#nsight-systems">2.2 NVIDIA Nsight Systems User Guide</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/analysis-troubleshooting/">3 — Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">3.1 NVIDIA LLM Benchmarking Metrics</a></li>
+                                <li><a href="/guide/analysis-troubleshooting/#vllm-forum">3.2 vLLM Community Forum</a></li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <a href="/guide/glossary/">Glossary</a>
+                </nav>
+
+                <div class="prose rv" style="--i: 3">
+                    <section class="resource" id="vllm-production-metrics" aria-labelledby="vllm-production-metrics-title">
+                        <h2 id="vllm-production-metrics-title">2.1 vLLM Production Metrics</h2>
+                        <dl class="facts">
+                            <dt>publisher</dt><dd>vLLM project (official documentation)</dd>
+                            <dt>url</dt><dd><a href="https://docs.vllm.ai/en/stable/usage/metrics/" target="_blank" rel="noopener noreferrer">docs.vllm.ai/en/stable/usage/metrics/</a></dd>
+                            <dt>type</dt><dd>Reference documentation</dd>
+                            <dt>use it for</dt><dd>Monitoring KV cache utilization, request queues, latency, and server performance</dd>
+                            <dt>checked</dt><dd>December 4, 2026</dd>
+                        </dl>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Production Metrics page is from the official vLLM website and lists a number of metrics that can be used to monitor the health of the system. It first gives a command on how to start the server, and then it lists the general metrics. Then it moves on to more specific metrics, like the <a class="term" href="/guide/glossary/#nixl">NIXL</a> <a class="term" href="/guide/glossary/#kv-cache">KV Cache</a> Connector Metrics. These include failed notifications, which counts the number of failed NIXL KV cache notifications, and bytes transferred, which records a <a class="term" href="/guide/glossary/#histogram">histogram</a> of bytes transferred per NIXL KV cache transfer. After that come the HiSparse KV Connector Metrics. (The HiSparse connector is a specialized software component in vLLM’s HiSparse architecture that moves KV cache data between host (<a class="term" href="/guide/glossary/#cpu">CPU</a>) and <a class="term" href="/guide/glossary/#gpu">GPU</a> memory. It enables <a class="term" href="/guide/glossary/#sparse-attention">sparse-attention</a> decoding by offloading inactive KV entries while keeping a small “hot” buffer on the GPU.) From general to specific, this webpage is really helpful for students looking for which metrics to measure when hosting their local model.</p>
+                    </section>
+
+                    <section class="resource" id="nsight-systems" aria-labelledby="nsight-systems-title">
+                        <h2 id="nsight-systems-title">2.2 NVIDIA Nsight Systems User Guide</h2>
+                        <dl class="facts">
+                            <dt>publisher</dt><dd>NVIDIA (official documentation)</dd>
+                            <dt>url</dt><dd><a href="https://docs.nvidia.com/nsight-systems/UserGuide/" target="_blank" rel="noopener noreferrer">docs.nvidia.com/nsight-systems/UserGuide/</a></dd>
+                            <dt>type</dt><dd>User manual</dd>
+                            <dt>use it for</dt><dd>Profiling GPU execution, CUDA kernels, and CPU–GPU interactions</dd>
+                            <dt>checked</dt><dd>December 4, 2026</dd>
+                        </dl>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#nsight-systems">Nsight Systems</a> User Guide is the manual for Nsight Systems, one of the NVIDIA Nsight tools. NVIDIA Nsight is a suite of developer tools used to <a class="term" href="/guide/glossary/#profiling">profile</a>, debug, and optimize <a class="term" href="/guide/glossary/#gpu">GPU</a>-accelerated applications across compute, graphics, and AI. This includes <a class="term" href="/guide/glossary/#cuda-kernel">CUDA kernels</a>, <a class="term" href="/guide/glossary/#vulkan">Vulkan</a> graphics, and multi-GPU performance. This website is a complete, in-depth reference for all Nsight Systems usage. It is recommended that students use Nsight and look up the documentation as they go, instead of reading the entire page in one go.</p>
+                    </section>
+                </div>
+
+                <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
+                    <a class="btn" href="/guide/benchmarking-tools/"><span class="arr" aria-hidden="true">←</span>1 · benchmarking tools</a>
+                    <a class="btn" href="/guide/analysis-troubleshooting/">3 · analysis and troubleshooting<span class="arr" aria-hidden="true">→</span></a>
+                </nav>
+            </article>
+
+            <footer class="site-footer mono">
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <a class="btn btn--ghost" href="#main">↑ top</a>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+    <script src="/js/glossary.js"></script>
+</body>
+</html>

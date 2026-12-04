@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analysis and Troubleshooting — LLM Benchmarking Resource Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="page">
+        <div class="wrap">
+            <header class="site-header rv">
+                <a class="nl" href="/"><span class="bk" aria-hidden="true">←</span>qishu qin</a>
+                <nav aria-label="Guide">
+                    <a class="nl" href="/guide/">start here</a>
+                    <a class="nl" href="/guide/benchmarking-tools/">1 · tools</a>
+                    <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
+                    <a class="nl" href="/guide/analysis-troubleshooting/" aria-current="page">3 · analysis</a>
+                    <a class="nl" href="/guide/glossary/">glossary</a>
+                </nav>
+            </header>
+
+            <article id="main">
+                <div class="post-head rv" style="--i: 1">
+                    <nav class="crumbs mono label" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">home</a></li>
+                            <li><a href="/guide/">guide</a></li>
+                            <li aria-current="page">3 · analysis and troubleshooting</li>
+                        </ol>
+                    </nav>
+                    <p class="mono label">section 3 of 3</p>
+                    <h1 class="headline">Performance Analysis and Troubleshooting</h1>
+                    <p class="lede">This section covers two resources for performance analysis and troubleshooting. NVIDIA LLM Benchmarking Metrics is for understanding TTFT, ITL, throughput, and other inference performance measurements. The vLLM Community Forum is for finding solutions to performance problems and discussing benchmarking results with other developers.</p>
+                </div>
+
+                <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
+                    <a href="/guide/">Start here</a>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/">1 — Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="/guide/benchmarking-tools/#vllm-benchmark-cli">1.1 vLLM Benchmark CLI</a></li>
+                                <li><a href="/guide/benchmarking-tools/#nvidia-aiperf">1.2 NVIDIA AIPerf</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/monitoring-profiling/">2 — Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="/guide/monitoring-profiling/#vllm-production-metrics">2.1 vLLM Production Metrics</a></li>
+                                <li><a href="/guide/monitoring-profiling/#nsight-systems">2.2 NVIDIA Nsight Systems User Guide</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/analysis-troubleshooting/" aria-current="page">3 — Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="#nvidia-llm-metrics">3.1 NVIDIA LLM Benchmarking Metrics</a></li>
+                                <li><a href="#vllm-forum">3.2 vLLM Community Forum</a></li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <a href="/guide/glossary/">Glossary</a>
+                </nav>
+
+                <div class="prose rv" style="--i: 3">
+                    <section class="resource" id="nvidia-llm-metrics" aria-labelledby="nvidia-llm-metrics-title">
+                        <h2 id="nvidia-llm-metrics-title">3.1 NVIDIA LLM Benchmarking Metrics</h2>
+                        <dl class="facts">
+                            <dt>publisher</dt><dd>NVIDIA (NIM LLM benchmarking guide)</dd>
+                            <dt>url</dt><dd><a href="https://docs.nvidia.com/nim/benchmarking/llm/metrics" target="_blank" rel="noopener noreferrer">docs.nvidia.com/nim/benchmarking/llm/metrics</a></dd>
+                            <dt>type</dt><dd>Concept guide</dd>
+                            <dt>use it for</dt><dd>Understanding TTFT, ITL, throughput, and other inference performance measurements</dd>
+                            <dt>checked</dt><dd>December 4, 2026</dd>
+                        </dl>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#llm">LLM</a> Benchmarking Metrics page covers the basic concepts one needs to look for when <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>: <a class="term" href="/guide/glossary/#ttft">Time to First Token</a>, <a class="term" href="/guide/glossary/#e2e-latency">End-to-End Request Latency</a>, <a class="term" href="/guide/glossary/#itl">Inter-Token Latency</a>, Requests Per Second, and <a class="term" href="/guide/glossary/#token">Tokens</a> Per Second. It pairs simple language with graphics. It is great for reading before starting the benchmarking process so you get a basic understanding of benchmarking your local LLM.</p>
+                    </section>
+
+                    <section class="resource" id="vllm-forum" aria-labelledby="vllm-forum-title">
+                        <h2 id="vllm-forum-title">3.2 vLLM Community Forum</h2>
+                        <dl class="facts">
+                            <dt>publisher</dt><dd>vLLM open-source community</dd>
+                            <dt>url</dt><dd><a href="https://discuss.vllm.ai/" target="_blank" rel="noopener noreferrer">discuss.vllm.ai</a></dd>
+                            <dt>type</dt><dd>Discussion forum</dd>
+                            <dt>use it for</dt><dd>Finding solutions to performance problems and discussing benchmarking results with other developers</dd>
+                            <dt>checked</dt><dd>December 4, 2026</dd>
+                        </dl>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Community Forum is a discussion forum for the vLLM <a class="term" href="/guide/glossary/#open-source">open-source</a> community. On this website you can find discussion posts about hardware support, benchmarking, model support, and vLLM features. It is a great platform to post questions and join the open-source community.</p>
+                    </section>
+                </div>
+
+                <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
+                    <a class="btn" href="/guide/monitoring-profiling/"><span class="arr" aria-hidden="true">←</span>2 · monitoring and profiling</a>
+                    <a class="btn" href="/guide/glossary/">glossary<span class="arr" aria-hidden="true">→</span></a>
+                </nav>
+            </article>
+
+            <footer class="site-footer mono">
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <a class="btn btn--ghost" href="#main">↑ top</a>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+    <script src="/js/glossary.js"></script>
+</body>
+</html>
