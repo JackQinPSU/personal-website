@@ -34,7 +34,7 @@
                     </nav>
                     <p class="mono label">section 2 of 3</p>
                     <h1 class="headline">Performance Monitoring and Profiling</h1>
-                    <p class="lede">This section covers two resources for performance monitoring and profiling. vLLM Production Metrics is for monitoring KV cache utilization, request queues, latency, and server performance. The NVIDIA Nsight Systems User Guide is for profiling GPU execution, CUDA kernels, and CPU–GPU interactions.</p>
+                    <p class="lede">Use this section while your benchmarks are running, when a number from Section 1 needs explaining. vLLM Production Metrics shows what the server is doing from moment to moment, such as how full its memory is and how many requests are waiting. When the metrics show that something is slow but not why, the NVIDIA Nsight Systems User Guide shows you how to look inside the GPU itself.</p>
                 </div>
 
                 <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
@@ -72,7 +72,21 @@
                             <dt>use it for</dt><dd>Monitoring KV cache utilization, request queues, latency, and server performance</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Production Metrics page is from the official vLLM website and lists a number of metrics that can be used to monitor the health of the system. It first gives a command on how to start the server, and then it lists the general metrics. Then it moves on to more specific metrics, like the <a class="term" href="/guide/glossary/#nixl">NIXL</a> <a class="term" href="/guide/glossary/#kv-cache">KV Cache</a> Connector Metrics. These include failed notifications, which counts the number of failed NIXL KV cache notifications, and bytes transferred, which records a <a class="term" href="/guide/glossary/#histogram">histogram</a> of bytes transferred per NIXL KV cache transfer. After that come the HiSparse KV Connector Metrics. (The HiSparse connector is a specialized software component in vLLM’s HiSparse architecture that moves KV cache data between host (<a class="term" href="/guide/glossary/#cpu">CPU</a>) and <a class="term" href="/guide/glossary/#gpu">GPU</a> memory. It enables <a class="term" href="/guide/glossary/#sparse-attention">sparse-attention</a> decoding by offloading inactive KV entries while keeping a small “hot” buffer on the GPU.) From general to specific, this webpage is really helpful for students looking for which metrics to measure when hosting their local model.</p>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Production Metrics page is a reference page in the official vLLM documentation that lists every measurement a running vLLM server reports about itself. It opens with the command to start a server, then lists the general metrics: requests running and waiting, tokens processed, latency <a class="term" href="/guide/glossary/#histogram">histograms</a>, and <a class="term" href="/guide/glossary/#kv-cache">KV cache</a> usage. Later sections cover connector metrics, such as <a class="term" href="/guide/glossary/#nixl">NIXL</a> and HiSparse, which track KV cache data moving between GPUs or between <a class="term" href="/guide/glossary/#cpu">CPU</a> and <a class="term" href="/guide/glossary/#gpu">GPU</a> memory. You can skip those on a single-GPU setup.</p>
+                        <p>This page matters because a benchmark tool from Section 1 only sees your server from the outside: it reports how long requests took. The server’s own metrics show what was happening inside at the same moment, such as whether requests were stuck in a queue or the KV cache was full. That is usually what explains a slow result.</p>
+                        <h3>Metrics to watch first</h3>
+                        <p>The page lists dozens of metrics. Start with these four:</p>
+                        <ul>
+                            <li><code>vllm:time_to_first_token_seconds</code>: a histogram of <a class="term" href="/guide/glossary/#ttft">TTFT</a>, the server’s own record of how long users wait for the first word of a reply.</li>
+                            <li><code>vllm:kv_cache_usage_perc</code>: how full the KV cache is, from 0 to 1. Near 1 means there is no room for new requests.</li>
+                            <li><code>vllm:num_requests_running</code> and <code>vllm:num_requests_waiting</code>: requests being processed now versus requests stuck in the queue. A waiting count that keeps growing means the server cannot keep up.</li>
+                            <li><code>vllm:num_preemptions</code>: how many times vLLM pushed a request out of the KV cache to make room for another. A rising count means GPU memory is too tight for your load.</li>
+                        </ul>
+                        <h3>How to view them while vLLM is running</h3>
+                        <p>The server publishes its metrics at <code>/metrics</code> on the same address and port you send prompts to. Leave the server running and open a second terminal:</p>
+                        <figure class="code-block"><pre><code>watch -n 1 'curl -s http://127.0.0.1:8000/metrics | grep -E "kv_cache_usage_perc|num_requests_(running|waiting)|num_preemptions"'</code></pre></figure>
+                        <p>This refreshes the four counts every second. Histogram metrics such as TTFT appear as several lines; divide the <code>_sum</code> line by the <code>_count</code> line to get the average. If <code>grep</code> prints nothing, metric names may have changed in your vLLM version. Run the <code>curl</code> command alone and look for lines that start with <code>vllm:</code>. For a quicker look with no commands, the server’s own log prints a summary line every few seconds with running and waiting requests and KV cache usage.</p>
+                        <p><strong>Example:</strong> run <code>vllm bench serve</code> from <a href="/guide/benchmarking-tools/#vllm-benchmark-cli">Section 1.1</a> with a high <a class="term" href="/guide/glossary/#request-rate">request rate</a> while the <code>watch</code> command runs. If <code>num_requests_waiting</code> climbs and <code>kv_cache_usage_perc</code> stays near 1, your GPU has run out of KV cache room. The high TTFT in your benchmark results comes from requests waiting in line, not from slow computation.</p>
                     </section>
 
                     <section class="resource" id="nsight-systems" aria-labelledby="nsight-systems-title">
@@ -84,7 +98,23 @@
                             <dt>use it for</dt><dd>Profiling GPU execution, CUDA kernels, and CPU–GPU interactions</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The NVIDIA <a class="term" href="/guide/glossary/#nsight-systems">Nsight Systems</a> User Guide is the manual for Nsight Systems, one of the NVIDIA Nsight tools. NVIDIA Nsight is a suite of developer tools used to <a class="term" href="/guide/glossary/#profiling">profile</a>, debug, and optimize <a class="term" href="/guide/glossary/#gpu">GPU</a>-accelerated applications across compute, graphics, and AI. This includes <a class="term" href="/guide/glossary/#cuda-kernel">CUDA kernels</a>, <a class="term" href="/guide/glossary/#vulkan">Vulkan</a> graphics, and multi-GPU performance. This website is a complete, in-depth reference for all Nsight Systems usage. It is recommended that students use Nsight and look up the documentation as they go, instead of reading the entire page in one go.</p>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#nsight-systems">Nsight Systems</a> User Guide is NVIDIA’s manual for Nsight Systems, a free <a class="term" href="/guide/glossary/#profiling">profiler</a> that records a timeline of everything your CPU and GPU do while a program runs. The manual explains how to install the tool, how to record a profile from the command line or a desktop app, what each kind of trace collects, and how to read the finished report. It also has many sections for graphics programs, such as Direct3D, OpenGL, and Vulkan tracing. Those are for games and 3D apps, so you can skip them.</p>
+                        <p>An LLM student needs this manual when the metrics in Section 2.1 show that the server is slow but not why. For example, suppose your benchmark reports a high <a class="term" href="/guide/glossary/#itl">inter-token latency</a>, yet the KV cache is not full and no requests are waiting. The slowdown is then inside the GPU work itself. A profile shows which <a class="term" href="/guide/glossary/#cuda-kernel">CUDA kernels</a> take the most GPU time during <a class="term" href="/guide/glossary/#inference">inference</a>, and whether the GPU sits idle between kernels while it waits for the CPU.</p>
+                        <h3>Where to start in the manual</h3>
+                        <ul>
+                            <li><strong>Profiling from the CLI</strong>: how to record a profile with <code>nsys profile</code>. Read this first.</li>
+                            <li><strong>CUDA Trace</strong>: what the profiler records about GPU kernels and memory copies.</li>
+                            <li><strong>Reading Your Report in GUI</strong>: how to open the report and read the timeline.</li>
+                        </ul>
+                        <p>Do not try to read the manual from top to bottom. Use these three sections to record your first profile, and look up the rest as questions come up.</p>
+                        <p><strong>Example:</strong> stop your vLLM server first so the profiled run has the GPU to itself, then profile a short, fixed-length test with vLLM’s latency benchmark:</p>
+                        <figure class="code-block"><pre><code>nsys profile -o vllm_report --trace=cuda,nvtx \
+  --trace-fork-before-exec=true --cuda-graph-trace=node \
+  vllm bench latency --model Qwen/Qwen2.5-1.5B-Instruct \
+  --input-len 512 --output-len 128 --num-iters 5
+
+nsys stats --report cuda_gpu_kern_sum vllm_report.nsys-rep</code></pre></figure>
+                        <p>The second command prints a table of CUDA kernels sorted by total GPU time. If one or two kernels take most of the time, those are where the model spends its effort. That is a precise detail to include when you ask for help on the <a href="/guide/analysis-troubleshooting/#vllm-forum">vLLM Forum</a>. Keep profiled runs short: reports grow large quickly.</p>
                     </section>
                 </div>
 
@@ -95,7 +125,7 @@
             </article>
 
             <footer class="site-footer mono">
-                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · published December 4, 2026 · updated December 16, 2026 · links last checked December 4, 2026</span>
                 <a class="btn btn--ghost" href="#main">↑ top</a>
             </footer>
         </div>

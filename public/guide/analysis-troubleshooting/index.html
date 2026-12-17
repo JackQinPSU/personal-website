@@ -34,7 +34,7 @@
                     </nav>
                     <p class="mono label">section 3 of 3</p>
                     <h1 class="headline">Performance Analysis and Troubleshooting</h1>
-                    <p class="lede">This section covers two resources for performance analysis and troubleshooting. NVIDIA LLM Benchmarking Metrics is for understanding TTFT, ITL, throughput, and other inference performance measurements. The vLLM Community Forum is for finding solutions to performance problems and discussing benchmarking results with other developers.</p>
+                    <p class="lede">Come to this section when you have numbers but are not sure what they mean, or when something has gone wrong. NVIDIA LLM Benchmarking Metrics explains what TTFT, ITL, and throughput measure, so you can tell whether a result is good or bad. When you are stuck on a problem the documentation does not answer, the vLLM Community Forum is where other developers have likely solved it already.</p>
                 </div>
 
                 <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
@@ -66,25 +66,50 @@
                     <section class="resource" id="nvidia-llm-metrics" aria-labelledby="nvidia-llm-metrics-title">
                         <h2 id="nvidia-llm-metrics-title">3.1 NVIDIA LLM Benchmarking Metrics</h2>
                         <dl class="facts">
-                            <dt>publisher</dt><dd>NVIDIA (NIM LLM benchmarking guide)</dd>
-                            <dt>url</dt><dd><a href="https://docs.nvidia.com/nim/benchmarking/llm/metrics" target="_blank" rel="noopener noreferrer">docs.nvidia.com/nim/benchmarking/llm/metrics</a></dd>
+                            <dt>publisher</dt><dd>NVIDIA (official documentation)</dd>
+                            <dt>url</dt><dd><a href="https://docs.nvidia.com/nim/benchmarking/llm/metrics/" target="_blank" rel="noopener noreferrer">docs.nvidia.com/nim/benchmarking/llm/metrics/</a></dd>
                             <dt>type</dt><dd>Concept guide</dd>
                             <dt>use it for</dt><dd>Understanding TTFT, ITL, throughput, and other inference performance measurements</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The NVIDIA <a class="term" href="/guide/glossary/#llm">LLM</a> Benchmarking Metrics page covers the basic concepts one needs to look for when <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>: <a class="term" href="/guide/glossary/#ttft">Time to First Token</a>, <a class="term" href="/guide/glossary/#e2e-latency">End-to-End Request Latency</a>, <a class="term" href="/guide/glossary/#itl">Inter-Token Latency</a>, Requests Per Second, and <a class="term" href="/guide/glossary/#token">Tokens</a> Per Second. It pairs simple language with graphics. It is great for reading before starting the benchmarking process so you get a basic understanding of benchmarking your local LLM.</p>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#llm">LLM</a> Benchmarking Metrics page covers the basic concepts one needs to look for when <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>: <a class="term" href="/guide/glossary/#ttft">Time to First Token</a>, <a class="term" href="/guide/glossary/#e2e-latency">End-to-End Request Latency</a>, <a class="term" href="/guide/glossary/#itl">Inter-Token Latency</a>, Requests Per Second, and <a class="term" href="/guide/glossary/#token">Tokens</a> Per Second. It pairs simple language with diagrams that show where each measurement starts and stops during a request.</p>
+                        <p>This page matters because every tool in this guide reports these same measurements, and a benchmark result is only useful if you know what it says about your server. Read it before your first benchmark, and return to it whenever a number in your results is unclear.</p>
+                        <p><strong>Example:</strong> TTFT measures how long a user waits before the first word of a reply appears. Suppose <code>vllm bench serve</code> reports a median TTFT of about 80 ms at 1 request per second, but about 3,000 ms at 10 requests per second, while inter-token latency barely changes. Once a request starts generating, the server is as fast as before. The extra wait happens <em>before</em> the first token: requests are queuing because the server is receiving more than it can start at once. A high TTFT with a normal ITL points to an overloaded server or very long prompts, not a slow GPU. You can confirm the queue with <code>vllm:num_requests_waiting</code> from <a href="/guide/monitoring-profiling/#vllm-production-metrics">Section 2.1</a>. (These numbers are an illustration; yours will depend on your GPU and model.)</p>
+                        <p><strong>Tip:</strong> tools do not always define a metric the same way. For example, some count the first token in inter-token latency and some do not. Check each tool’s definition before you compare its numbers with another tool’s.</p>
                     </section>
 
                     <section class="resource" id="vllm-forum" aria-labelledby="vllm-forum-title">
                         <h2 id="vllm-forum-title">3.2 vLLM Community Forum</h2>
                         <dl class="facts">
-                            <dt>publisher</dt><dd>vLLM open-source community</dd>
-                            <dt>url</dt><dd><a href="https://discuss.vllm.ai/" target="_blank" rel="noopener noreferrer">discuss.vllm.ai</a></dd>
+                            <dt>publisher</dt><dd>vLLM project (community forum)</dd>
+                            <dt>url</dt><dd><a href="https://discuss.vllm.ai/" target="_blank" rel="noopener noreferrer">discuss.vllm.ai/</a></dd>
                             <dt>type</dt><dd>Discussion forum</dd>
                             <dt>use it for</dt><dd>Finding solutions to performance problems and discussing benchmarking results with other developers</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Community Forum is a discussion forum for the vLLM <a class="term" href="/guide/glossary/#open-source">open-source</a> community. On this website you can find discussion posts about hardware support, benchmarking, model support, and vLLM features. It is a great platform to post questions and join the open-source community.</p>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Community Forum is the official discussion forum for the vLLM <a class="term" href="/guide/glossary/#open-source">open-source</a> community. Its posts are organized into categories, including General, Hardware Support, Model Support, Features, and Benchmarking. Answers come from other users, vLLM maintainers, and an AI assistant that replies to many new posts.</p>
+                        <p>This forum matters because many benchmarking problems depend on a specific combination of GPU, model, and vLLM version, which no documentation page can cover. Someone with your setup has often hit the same problem already.</p>
+                        <h3>Search before you post</h3>
+                        <ul>
+                            <li>Search for the exact error message, or the metric or flag name you are confused about, such as <code>kv_cache_usage_perc</code> or <code>--request-rate</code>.</li>
+                            <li>Add your GPU model to the search, such as “RTX 4060 throughput,” to find posts from people with similar hardware.</li>
+                            <li>Check the date of any answer you find. vLLM changes quickly, so advice from an older version may no longer apply.</li>
+                        </ul>
+                        <h3>Categories to browse</h3>
+                        <ul>
+                            <li><strong>Benchmarking</strong>: other users’ results and questions about benchmark tools. Comparing your numbers with theirs tells you whether your results are normal.</li>
+                            <li><strong>Hardware Support</strong>: GPU-specific problems, such as memory errors or a card that runs slower than expected.</li>
+                            <li><strong>Model Support</strong>: problems that occur only with certain models.</li>
+                        </ul>
+                        <h3>What to include when asking about a benchmark</h3>
+                        <ul>
+                            <li><strong>GPU</strong>: the model and memory size, such as “RTX 4060, 8 GB.”</li>
+                            <li><strong>Software</strong>: your vLLM version (<code>vllm --version</code>) and operating system, including whether you use WSL2.</li>
+                            <li><strong>Model</strong>: the exact name, such as <code>Qwen/Qwen2.5-1.5B-Instruct</code>.</li>
+                            <li><strong>Commands</strong>: both the <code>vllm serve</code> command and the benchmark command, with every flag.</li>
+                            <li><strong>Output</strong>: the full benchmark results or error message, pasted as text rather than a screenshot.</li>
+                            <li><strong>Expectation</strong>: what number you expected and why, so others can tell whether the result is actually wrong.</li>
+                        </ul>
                     </section>
                 </div>
 
@@ -95,7 +120,7 @@
             </article>
 
             <footer class="site-footer mono">
-                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · published December 4, 2026 · updated December 16, 2026 · links last checked December 4, 2026</span>
                 <a class="btn btn--ghost" href="#main">↑ top</a>
             </footer>
         </div>

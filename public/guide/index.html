@@ -34,6 +34,7 @@
                     <p class="mono label">ENGL 202 · internet resource guide</p>
                     <h1 class="headline">LLM Benchmarking Resource Guide</h1>
                     <p class="lede">Six online resources for students who already know how to serve LLMs locally but have little experience with performance benchmarking.</p>
+                    <p class="mono label">published December 4, 2026 · last updated December 16, 2026</p>
                     <div class="hero-actions">
                         <a class="btn btn--solid" href="/guide/benchmarking-tools/">begin with section 1<span class="arr" aria-hidden="true">→</span></a>
                         <a class="btn" href="#contents">see contents</a>
@@ -67,11 +68,27 @@
 
                 <div class="prose rv" style="--i: 3">
                     <h2 id="purpose">Purpose</h2>
-                    <p>This guide helps readers who followed my first guide on how to run an LLM locally but have no idea how to benchmark its performance. It is for users who have just started on benchmarking and are relatively new to the concept.</p>
+                    <p>This guide is the second in a series. My first guide, <a href="/post/run-llm-locally-vllm">How to Run a Large Language Model Locally Using vLLM</a>, ends with a model answering prompts on your own GPU. This one picks up from there: it points you to the resources that show you how fast that model actually is, how to watch it while it runs, and what to do when the numbers look wrong.</p>
 
                     <h2 id="audience">Who this guide is for</h2>
                     <p>This guide is for students who already know how to serve <a class="term" href="/guide/glossary/#llm">LLMs</a> locally but have little experience with performance <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>.</p>
-                    <p>Readers are assumed to already know how to run an LLM. You should have an LLM up and running already. You do not need to know anything benchmarking related, as I will provide the links.</p>
+
+                    <h2 id="assumptions">What this guide assumes you know</h2>
+                    <ul>
+                        <li><strong>vLLM is already running.</strong> You can start a model with <code>vllm serve</code> and get a reply from it. If not, follow <a href="/post/run-llm-locally-vllm">my first guide</a> first.</li>
+                        <li><strong>Basic terminal use.</strong> You can run commands, read their output, and edit a command’s flags.</li>
+                        <li><strong>Basic Python.</strong> You can install a package with <code>pip</code> and run a short script.</li>
+                        <li><strong>No benchmarking knowledge.</strong> You do not need to know anything benchmarking-related. Every term is defined in the <a href="/guide/glossary/">Glossary</a>.</li>
+                    </ul>
+
+                    <h2 id="scope">What’s in this guide (scope)</h2>
+                    <p>This guide covers measuring and understanding the inference speed of one model served by vLLM on your own machine: running benchmarks, watching the server while it works, profiling the GPU, and interpreting the results. It does not cover:</p>
+                    <ul>
+                        <li>installing vLLM or downloading models (see <a href="/post/run-llm-locally-vllm">my first guide</a>);</li>
+                        <li>accuracy or quality benchmarks, which score how good a model’s answers are rather than how fast they arrive;</li>
+                        <li>training or fine-tuning models;</li>
+                        <li>multi-machine, cloud, or production deployments.</li>
+                    </ul>
 
                     <h2 id="how-to-use">How to use this guide</h2>
                     <p>Firstly, start with <a href="/guide/benchmarking-tools/">Benchmarking Tools</a>, and then start building your benchmarks. <a href="/guide/monitoring-profiling/">Performance Monitoring and Profiling</a> is for you to use as you build. <a href="/guide/analysis-troubleshooting/">Performance Analysis and Troubleshooting</a> is for when you forget about some concepts and want to learn about them, or when you run into problems along the way. If you are just not that familiar with the concepts to begin with, read the <a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">NVIDIA LLM Benchmarking Metrics</a> page before you start.</p>
@@ -103,7 +120,7 @@
                     </ol>
 
                     <h2 id="sources">How these resources were chosen</h2>
-                    <p>These resources come from vLLM and NVIDIA, which are very credible sources. First of all, they are trusted, official sources, and they are well maintained. They are also very active, with very fast-paced updates. This industry moves very fast, and these are the platforms where the changes happen, so you see them firsthand. These are the platforms that will be updated first with the most accurate, most up-to-date, cutting-edge information. They are complete guides and very useful. That is why I chose them, and I personally use them as well.</p>
+                    <p>Every resource comes from vLLM or NVIDIA. vLLM builds the server you are benchmarking, and NVIDIA builds the GPU it runs on, so their documentation describes the tools as they actually work. Both are actively maintained. LLM serving changes quickly, and these pages are updated first when a command, flag, or metric changes. Each resource also had to be free, readable by a beginner, and useful for a specific stage of benchmarking. I use all six in my own work.</p>
 
                     <h2 id="author">About the author</h2>
                     <p>My name is Jack Qin. I am a junior studying computer science at Penn State University. You can contact me at <a href="mailto:qxq5086@psu.edu">qxq5086@psu.edu</a>.</p>
@@ -116,7 +133,7 @@
             </article>
 
             <footer class="site-footer mono">
-                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · links last checked Dec 4, 2026</span>
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · published December 4, 2026 · updated December 16, 2026 · links last checked December 4, 2026</span>
                 <a class="btn btn--ghost" href="#main">↑ top</a>
             </footer>
         </div>
