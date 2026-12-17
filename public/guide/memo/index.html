@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Memo — LLM Benchmarking Resource Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="page">
+        <div class="wrap">
+            <header class="site-header rv">
+                <a class="nl" href="/"><span class="bk" aria-hidden="true">←</span>qishu qin</a>
+                <nav aria-label="Guide">
+                    <a class="nl" href="/guide/">start here</a>
+                    <a class="nl" href="/guide/benchmarking-tools/">1 · tools</a>
+                    <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
+                    <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
+                    <a class="nl" href="/guide/glossary/">glossary</a>
+                    <a class="nl" href="/guide/memo/" aria-current="page">memo</a>
+                </nav>
+            </header>
+
+            <article id="main">
+                <div class="post-head rv" style="--i: 1">
+                    <nav class="crumbs mono label" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">home</a></li>
+                            <li><a href="/guide/">guide</a></li>
+                            <li aria-current="page">cover memo</li>
+                        </ol>
+                    </nav>
+                    <p class="mono label">ENGL 202 · cover memo</p>
+                    <h1 class="headline">Cover Memo</h1>
+                    <p class="lede">The memo that accompanies this guide: what it is for, how it is organized, why it is hosted here, and what changed after feedback.</p>
+                </div>
+
+                <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
+                    <a href="/guide/">Start here</a>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/">1 — Benchmarking Tools</a>
+                            <ol>
+                                <li><a href="/guide/benchmarking-tools/#vllm-benchmark-cli">1.1 vLLM Benchmark CLI</a></li>
+                                <li><a href="/guide/benchmarking-tools/#nvidia-aiperf">1.2 NVIDIA AIPerf</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/monitoring-profiling/">2 — Performance Monitoring and Profiling</a>
+                            <ol>
+                                <li><a href="/guide/monitoring-profiling/#vllm-production-metrics">2.1 vLLM Production Metrics</a></li>
+                                <li><a href="/guide/monitoring-profiling/#nsight-systems">2.2 NVIDIA Nsight Systems User Guide</a></li>
+                            </ol>
+                        </li>
+                        <li><a href="/guide/analysis-troubleshooting/">3 — Performance Analysis and Troubleshooting</a>
+                            <ol>
+                                <li><a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">3.1 NVIDIA LLM Benchmarking Metrics</a></li>
+                                <li><a href="/guide/analysis-troubleshooting/#vllm-forum">3.2 vLLM Community Forum</a></li>
+                            </ol>
+                        </li>
+                    </ol>
+                    <a href="/guide/glossary/">Glossary</a>
+                    <a href="/guide/memo/" aria-current="page">Cover memo</a>
+                </nav>
+
+                <div class="prose rv" style="--i: 3">
+                    <dl class="facts">
+                        <dt>to</dt><dd>ENGL 202 instructor</dd>
+                        <dt>from</dt><dd>Jack Qin</dd>
+                        <dt>date</dt><dd>December 16, 2026</dd>
+                        <dt>subject</dt><dd>Cover memo for the Internet Resource Guide: LLM Benchmarking Resource Guide</dd>
+                    </dl>
+
+                    <h2 id="purpose">Purpose and audience</h2>
+                    <p>My <a href="/guide/">guide</a> collects six online resources for benchmarking a large language model served locally with vLLM. It is written for students and hobbyists who already have a model running on their own NVIDIA GPU but have never measured its performance. It continues my first guide, <a href="/post/run-llm-locally-vllm">How to Run a Large Language Model Locally Using vLLM</a>, which is on the same site and linked from the guide’s landing page, so the two read as a series.</p>
+
+                    <h2 id="organization">Organization</h2>
+                    <p>The guide follows the order of the work: (1) Benchmarking Tools, to get first numbers; (2) Performance Monitoring and Profiling, to see what the server and GPU are doing while benchmarks run; and (3) Performance Analysis and Troubleshooting, to interpret results and get help. Each abstract answers four questions: what the resource is, what is in it, why it matters to the reader, and how to use it, with an example. A glossary defines every technical term, and highlighted terms show their definitions on hover or keyboard focus.</p>
+
+                    <h2 id="hosting">Why I used Netlify instead of sites.psu.edu</h2>
+                    <ul>
+                        <li><strong>A series on one site.</strong> The guide lives on my personal site next to my first guide, so readers can move between the two without switching platforms.</li>
+                        <li><strong>Features a WordPress site would not support easily.</strong> sites.psu.edu is a WordPress platform. My site is built from my own HTML, CSS, and JavaScript. The glossary tooltips, for example, read definitions from the glossary page so that each definition is written only once, and the guide pages share navigation and a table of contents I designed.</li>
+                        <li><strong>Control over publishing.</strong> Netlify rebuilds and publishes the site automatically whenever I push changes to GitHub, so updates such as link checks go live right away.</li>
+                    </ul>
+
+                    <h2 id="changes">Changes made after feedback</h2>
+                    <ul>
+                        <li>Expanded all six abstracts so each covers what the resource is, what is in it, why it matters, and tips with examples, such as the four vLLM metrics to watch first with a command to view them live, and a worked time-to-first-token example.</li>
+                        <li>Added “What this guide assumes you know” and “What’s in this guide (scope)” sections, and linked my first guide.</li>
+                        <li>Rewrote the section introductions as forecasting statements, and revised “How these resources were chosen” to separate official documentation from the community forum.</li>
+                        <li>Added glossary entries (HiSparse, NIM, requests per second, tokens per second), made URLs, dates, and publisher labels consistent, and added published and last-updated dates.</li>
+                    </ul>
+                </div>
+
+                <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
+                    <a class="btn" href="/guide/glossary/"><span class="arr" aria-hidden="true">←</span>glossary</a>
+                    <a class="btn" href="/guide/">back to start<span class="arr" aria-hidden="true">→</span></a>
+                </nav>
+            </article>
+
+            <footer class="site-footer mono">
+                <span>LLM Benchmarking Resource Guide · Jack Qin · ENGL 202, Penn State · published December 4, 2026 · updated December 16, 2026 · links last checked December 4, 2026</span>
+                <a class="btn btn--ghost" href="#main">↑ top</a>
+            </footer>
+        </div>
+    </div>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -20,6 +20,7 @@
                     <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
                     <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
                     <a class="nl" href="/guide/glossary/" aria-current="page">glossary</a>
+                    <a class="nl" href="/guide/memo/">memo</a>
                 </nav>
             </header>
 
@@ -59,6 +60,7 @@
                         </li>
                     </ol>
                     <a href="/guide/glossary/" aria-current="page">Glossary</a>
+                    <a href="/guide/memo/">Cover memo</a>
                 </nav>
 
                 <div class="prose rv" style="--i: 3">
@@ -90,6 +92,9 @@
                         <dt id="gpu">GPU (graphics processing unit)</dt>
                         <dd>A processor that runs many calculations at once. LLMs are served on GPUs because generating text takes large amounts of parallel math.</dd>
 
+                        <dt id="hisparse">HiSparse</dt>
+                        <dd>A vLLM connector that moves KV cache data between CPU and GPU memory, keeping only recently used entries on the GPU to support sparse-attention decoding. It matters only for specialized long-context setups, not a basic local server.</dd>
+
                         <dt id="histogram">Histogram</dt>
                         <dd>A count of how many measurements fall into each range of values, for example, how many requests took 0–100 ms, 100–200 ms, and so on.</dd>
 
@@ -107,6 +112,9 @@
 
                         <dt id="llm">LLM (large language model)</dt>
                         <dd>An AI model trained on large amounts of text to generate text, such as Llama or Qwen.</dd>
+
+                        <dt id="nim">NIM (NVIDIA Inference Microservices)</dt>
+                        <dd>NVIDIA’s packaged, ready-to-run containers for serving AI models. Its documentation includes the LLM benchmarking metrics page in Section 3.1, and those definitions apply to any LLM server, including vLLM.</dd>
 
                         <dt id="nixl">NIXL</dt>
                         <dd>NVIDIA Inference Xfer Library: a library that moves KV cache data between GPUs or machines. It matters only when a model is served across several GPUs or servers.</dd>
@@ -132,6 +140,9 @@
                         <dt id="request-rate">Request rate</dt>
                         <dd>How many new requests a benchmark sends per second. Raising it shows how the server behaves under heavier load.</dd>
 
+                        <dt id="requests-per-second">Requests per second</dt>
+                        <dd>How many requests a server completes each second. It measures overall capacity: how many users the server can handle.</dd>
+
                         <dt id="sparse-attention">Sparse attention</dt>
                         <dd>A way of computing attention that looks at only some earlier tokens instead of all of them, to save memory and time.</dd>
 
@@ -140,6 +151,9 @@
 
                         <dt id="token">Token</dt>
                         <dd>A small piece of text, often part of a word, that a model reads or writes one at a time.</dd>
+
+                        <dt id="tokens-per-second">Tokens per second</dt>
+                        <dd>How many tokens a server generates each second, across all requests or for a single request. It measures how fast text comes out.</dd>
 
                         <dt id="tpot">TPOT (time per output token)</dt>
                         <dd>The average time to generate each output token after the first. vLLM reports it next to ITL; NVIDIA treats the two as the same.</dd>
@@ -155,7 +169,7 @@
 
                 <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">
                     <a class="btn" href="/guide/analysis-troubleshooting/"><span class="arr" aria-hidden="true">←</span>3 · analysis and troubleshooting</a>
-                    <a class="btn" href="/guide/">back to start<span class="arr" aria-hidden="true">→</span></a>
+                    <a class="btn" href="/guide/memo/">cover memo<span class="arr" aria-hidden="true">→</span></a>
                 </nav>
             </article>
 

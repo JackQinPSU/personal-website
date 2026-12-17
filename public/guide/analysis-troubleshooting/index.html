@@ -20,6 +20,7 @@
                     <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
                     <a class="nl" href="/guide/analysis-troubleshooting/" aria-current="page">3 · analysis</a>
                     <a class="nl" href="/guide/glossary/">glossary</a>
+                    <a class="nl" href="/guide/memo/">memo</a>
                 </nav>
             </header>
 
@@ -34,7 +35,7 @@
                     </nav>
                     <p class="mono label">section 3 of 3</p>
                     <h1 class="headline">Performance Analysis and Troubleshooting</h1>
-                    <p class="lede">Come to this section when you have numbers but are not sure what they mean, or when something has gone wrong. NVIDIA LLM Benchmarking Metrics explains what TTFT, ITL, and throughput measure, so you can tell whether a result is good or bad. When you are stuck on a problem the documentation does not answer, the vLLM Community Forum is where other developers have likely solved it already.</p>
+                    <p class="lede">Come to this section when you have numbers but are not sure what they mean, or when something has gone wrong. If the measurements are new to you, read Section 3.1 before you start Section 1. NVIDIA LLM Benchmarking Metrics explains what TTFT, ITL, and throughput measure, so you can tell whether a result is good or bad. When you are stuck on a problem the documentation does not answer, the vLLM Community Forum is where other developers have likely solved it already.</p>
                 </div>
 
                 <nav class="toc gtoc rv" aria-label="Guide contents" style="--i: 2">
@@ -60,6 +61,7 @@
                         </li>
                     </ol>
                     <a href="/guide/glossary/">Glossary</a>
+                    <a href="/guide/memo/">Cover memo</a>
                 </nav>
 
                 <div class="prose rv" style="--i: 3">
@@ -72,7 +74,7 @@
                             <dt>use it for</dt><dd>Understanding TTFT, ITL, throughput, and other inference performance measurements</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The NVIDIA <a class="term" href="/guide/glossary/#llm">LLM</a> Benchmarking Metrics page covers the basic concepts one needs to look for when <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>: <a class="term" href="/guide/glossary/#ttft">Time to First Token</a>, <a class="term" href="/guide/glossary/#e2e-latency">End-to-End Request Latency</a>, <a class="term" href="/guide/glossary/#itl">Inter-Token Latency</a>, Requests Per Second, and <a class="term" href="/guide/glossary/#token">Tokens</a> Per Second. It pairs simple language with diagrams that show where each measurement starts and stops during a request.</p>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#llm">LLM</a> Benchmarking Metrics page is a concept guide in NVIDIA’s <a class="term" href="/guide/glossary/#nim">NIM</a> documentation. It defines the basic measurements you look at when <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>: <a class="term" href="/guide/glossary/#ttft">time to first token</a> (TTFT), <a class="term" href="/guide/glossary/#e2e-latency">end-to-end request latency</a>, <a class="term" href="/guide/glossary/#itl">inter-token latency</a> (ITL), <a class="term" href="/guide/glossary/#requests-per-second">requests per second</a>, and <a class="term" href="/guide/glossary/#tokens-per-second">tokens per second</a>. It pairs simple language with diagrams that show where each measurement starts and stops during a request.</p>
                         <p>This page matters because every tool in this guide reports these same measurements, and a benchmark result is only useful if you know what it says about your server. Read it before your first benchmark, and return to it whenever a number in your results is unclear.</p>
                         <p><strong>Example:</strong> TTFT measures how long a user waits before the first word of a reply appears. Suppose <code>vllm bench serve</code> reports a median TTFT of about 80 ms at 1 request per second, but about 3,000 ms at 10 requests per second, while inter-token latency barely changes. Once a request starts generating, the server is as fast as before. The extra wait happens <em>before</em> the first token: requests are queuing because the server is receiving more than it can start at once. A high TTFT with a normal ITL points to an overloaded server or very long prompts, not a slow GPU. You can confirm the queue with <code>vllm:num_requests_waiting</code> from <a href="/guide/monitoring-profiling/#vllm-production-metrics">Section 2.1</a>. (These numbers are an illustration; yours will depend on your GPU and model.)</p>
                         <p><strong>Tip:</strong> tools do not always define a metric the same way. For example, some count the first token in inter-token latency and some do not. Check each tool’s definition before you compare its numbers with another tool’s.</p>

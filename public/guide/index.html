@@ -20,6 +20,7 @@
                     <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
                     <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
                     <a class="nl" href="/guide/glossary/">glossary</a>
+                    <a class="nl" href="/guide/memo/">memo</a>
                 </nav>
             </header>
 
@@ -33,7 +34,7 @@
                     </nav>
                     <p class="mono label">ENGL 202 · internet resource guide</p>
                     <h1 class="headline">LLM Benchmarking Resource Guide</h1>
-                    <p class="lede">Six online resources for students who already know how to serve LLMs locally but have little experience with performance benchmarking.</p>
+                    <p class="lede">Six free resources, in the order you’ll need them, for finding out how fast your own LLM really is and what slows it down.</p>
                     <p class="mono label">published December 4, 2026 · last updated December 16, 2026</p>
                     <div class="hero-actions">
                         <a class="btn btn--solid" href="/guide/benchmarking-tools/">begin with section 1<span class="arr" aria-hidden="true">→</span></a>
@@ -64,14 +65,15 @@
                         </li>
                     </ol>
                     <a href="/guide/glossary/">Glossary</a>
+                    <a href="/guide/memo/">Cover memo</a>
                 </nav>
 
                 <div class="prose rv" style="--i: 3">
                     <h2 id="purpose">Purpose</h2>
-                    <p>This guide is the second in a series. My first guide, <a href="/post/run-llm-locally-vllm">How to Run a Large Language Model Locally Using vLLM</a>, ends with a model answering prompts on your own GPU. This one picks up from there: it points you to the resources that show you how fast that model actually is, how to watch it while it runs, and what to do when the numbers look wrong.</p>
+                    <p>This guide collects six online resources for benchmarking a model you serve yourself. For each one, it explains what the resource contains, when you need it, and which part to read first. It is the second guide in a series: my first guide, <a href="/post/run-llm-locally-vllm">How to Run a Large Language Model Locally Using vLLM</a>, ends with a model answering prompts on your own GPU, and this one starts from there.</p>
 
                     <h2 id="audience">Who this guide is for</h2>
-                    <p>This guide is for students who already know how to serve <a class="term" href="/guide/glossary/#llm">LLMs</a> locally but have little experience with performance <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>.</p>
+                    <p>You are a student or hobbyist with a large language model (<a class="term" href="/guide/glossary/#llm">LLM</a>) running on your own NVIDIA GPU. Now you want to know whether it is fast: how long a user waits for a reply, how many requests it can handle at once, and what is slowing it down. You have not measured performance, or <a class="term" href="/guide/glossary/#benchmark">benchmarked</a>, a system like this before.</p>
 
                     <h2 id="assumptions">What this guide assumes you know</h2>
                     <ul>
@@ -91,7 +93,12 @@
                     </ul>
 
                     <h2 id="how-to-use">How to use this guide</h2>
-                    <p>Firstly, start with <a href="/guide/benchmarking-tools/">Benchmarking Tools</a>, and then start building your benchmarks. <a href="/guide/monitoring-profiling/">Performance Monitoring and Profiling</a> is for you to use as you build. <a href="/guide/analysis-troubleshooting/">Performance Analysis and Troubleshooting</a> is for when you forget about some concepts and want to learn about them, or when you run into problems along the way. If you are just not that familiar with the concepts to begin with, read the <a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">NVIDIA LLM Benchmarking Metrics</a> page before you start.</p>
+                    <p>The sections follow the order of the work, with one exception. If terms like time to first token are new to you, read <a href="/guide/analysis-troubleshooting/#nvidia-llm-metrics">NVIDIA LLM Benchmarking Metrics</a> (Section 3.1) first, because it defines the measurements every tool in this guide reports. Then:</p>
+                    <ol>
+                        <li><a href="/guide/benchmarking-tools/">Benchmarking Tools</a>: run your first benchmarks and get your first numbers.</li>
+                        <li><a href="/guide/monitoring-profiling/">Performance Monitoring and Profiling</a>: keep open while benchmarks run, to see what the server and GPU are doing.</li>
+                        <li><a href="/guide/analysis-troubleshooting/">Performance Analysis and Troubleshooting</a>: return here when a result is unclear or something goes wrong.</li>
+                    </ol>
                     <p>Highlighted terms show their definition when you hover over them or reach them with the keyboard, and every term is collected in the <a href="/guide/glossary/">Glossary</a>.</p>
 
                     <h2 id="contents">Contents</h2>
@@ -120,10 +127,12 @@
                     </ol>
 
                     <h2 id="sources">How these resources were chosen</h2>
-                    <p>Every resource comes from vLLM or NVIDIA. vLLM builds the server you are benchmarking, and NVIDIA builds the GPU it runs on, so their documentation describes the tools as they actually work. Both are actively maintained. LLM serving changes quickly, and these pages are updated first when a command, flag, or metric changes. Each resource also had to be free, readable by a beginner, and useful for a specific stage of benchmarking. I use all six in my own work.</p>
+                    <p>Each resource had to meet three criteria: it is free, a beginner can follow it, and it serves a specific stage of benchmarking. I use all six in my own work.</p>
+                    <p>Five of the six are official documentation. Three come from NVIDIA, which makes the GPU and the profiling tools, and two come from the vLLM project, which builds the server you are benchmarking. Because each project documents its own software, the commands and metric names match what you will actually run. The documentation is also tied to software versions: the vLLM links point to the “stable” documentation for the current release, and the NVIDIA links point to the “latest” version of each page.</p>
+                    <p>The sixth, the vLLM Community Forum, is not official documentation. It is a community discussion board run by the vLLM project, where answers come from other users, project maintainers, and an AI assistant. I included it because it covers problems no documentation page can, such as a specific GPU and model combination. Treat its answers as advice to test, not as documentation.</p>
 
                     <h2 id="author">About the author</h2>
-                    <p>My name is Jack Qin. I am a junior studying computer science at Penn State University. You can contact me at <a href="mailto:qxq5086@psu.edu">qxq5086@psu.edu</a>.</p>
+                    <p>My name is Jack Qin. I am a junior studying computer science at Penn State. You can contact me at <a href="mailto:qxq5086@psu.edu">qxq5086@psu.edu</a>.</p>
                 </div>
 
                 <nav class="guide-pager rv" aria-label="Previous and next" style="--i: 4">

@@ -20,6 +20,7 @@
                     <a class="nl" href="/guide/monitoring-profiling/">2 · monitoring</a>
                     <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
                     <a class="nl" href="/guide/glossary/">glossary</a>
+                    <a class="nl" href="/guide/memo/">memo</a>
                 </nav>
             </header>
 
@@ -60,6 +61,7 @@
                         </li>
                     </ol>
                     <a href="/guide/glossary/">Glossary</a>
+                    <a href="/guide/memo/">Cover memo</a>
                 </nav>
 
                 <div class="prose rv" style="--i: 3">
@@ -72,7 +74,7 @@
                             <dt>use it for</dt><dd>Running online and offline benchmarks, configuring datasets, and measuring performance</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Benchmark <a class="term" href="/guide/glossary/#cli">CLI</a> reference page in the official vLLM documentation is the best starting point for students who already know how to serve models locally but don’t know where to get started with performance <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>. The page includes benchmark commands, supported <a class="term" href="/guide/glossary/#dataset">datasets</a>, example results, and explanations of the measurements. It covers <a class="term" href="/guide/glossary/#online-benchmark">online benchmarks</a> and <a class="term" href="/guide/glossary/#offline-benchmark">offline</a> <a class="term" href="/guide/glossary/#throughput">throughput</a> tests, with subcategories like results visualization, custom datasets, and benchmarking for specific AI model architectures. For students running their own server, the Online Benchmark section is the most helpful starting point. The examples show how to send requests with <code>vllm bench serve</code> and read measurements like request throughput and <a class="term" href="/guide/glossary/#ttft">TTFT</a> (Time to First Token).</p>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Benchmark <a class="term" href="/guide/glossary/#cli">CLI</a> reference page in the official vLLM documentation is the best starting point for students who already know how to serve models locally but don’t know where to get started with performance <a class="term" href="/guide/glossary/#benchmark">benchmarking</a>. The page includes benchmark commands, supported <a class="term" href="/guide/glossary/#dataset">datasets</a>, example results, and explanations of the measurements. It covers <a class="term" href="/guide/glossary/#online-benchmark">online benchmarks</a> and <a class="term" href="/guide/glossary/#offline-benchmark">offline</a> <a class="term" href="/guide/glossary/#throughput">throughput</a> tests, with subcategories like results visualization, custom datasets, and benchmarking for specific AI model architectures. For students running their own server, the Online Benchmark section is the most helpful starting point. The examples show how to send requests with <code>vllm bench serve</code> and read measurements like request throughput and time to first token (<a class="term" href="/guide/glossary/#ttft">TTFT</a>).</p>
                     </section>
 
                     <section class="resource" id="nvidia-aiperf" aria-labelledby="nvidia-aiperf-title">
@@ -84,7 +86,7 @@
                             <dt>use it for</dt><dd>Testing inference servers under different workloads and request rates</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The NVIDIA <a class="term" href="/guide/glossary/#aiperf">AIPerf</a> page is a getting-started tutorial in NVIDIA’s documentation that teaches readers how they can use AIPerf (an <a class="term" href="/guide/glossary/#open-source">open-source</a> performance benchmarking tool for measuring the speed, <a class="term" href="/guide/glossary/#latency">latency</a>, and <a class="term" href="/guide/glossary/#throughput">throughput</a> of AI model <a class="term" href="/guide/glossary/#inference">inference</a> workloads, developed and maintained by NVIDIA). The tutorial is a quick reference for correct command syntax and a fast way to start benchmarking your own local model. Students running the server can use the tutorial’s example command to measure things like Request Latency, <a class="term" href="/guide/glossary/#ttft">TTFT</a> (Time to First Token), <a class="term" href="/guide/glossary/#itl">Inter-Token Latency</a>, Output <a class="term" href="/guide/glossary/#token">Token</a> Count, and Request Throughput in avg, min, max, <a class="term" href="/guide/glossary/#percentile">p99</a> (the value that 99% of requests are at or below), and p50. They can copy the code and adjust things like <a class="term" href="/guide/glossary/#request-rate">request rate</a>, request count, and mean output tokens.</p>
+                        <p>The NVIDIA <a class="term" href="/guide/glossary/#aiperf">AIPerf</a> page is a getting-started tutorial in NVIDIA’s documentation that teaches readers how they can use AIPerf (an <a class="term" href="/guide/glossary/#open-source">open-source</a> performance benchmarking tool for measuring the speed, <a class="term" href="/guide/glossary/#latency">latency</a>, and <a class="term" href="/guide/glossary/#throughput">throughput</a> of AI model <a class="term" href="/guide/glossary/#inference">inference</a> workloads, developed and maintained by NVIDIA). The tutorial is a quick reference for correct command syntax and a fast way to start benchmarking your own local model. Students running the server can use the tutorial’s example command to measure request latency, time to first token (<a class="term" href="/guide/glossary/#ttft">TTFT</a>), <a class="term" href="/guide/glossary/#itl">inter-token latency</a>, output <a class="term" href="/guide/glossary/#token">token</a> count, and request throughput, each reported as an average, minimum, maximum, <a class="term" href="/guide/glossary/#percentile">p99</a> (the value that 99% of requests are at or below), and p50. They can copy the code and adjust things like <a class="term" href="/guide/glossary/#request-rate">request rate</a>, request count, and mean output tokens.</p>
                     </section>
                 </div>
 

@@ -20,6 +20,7 @@
                     <a class="nl" href="/guide/monitoring-profiling/" aria-current="page">2 · monitoring</a>
                     <a class="nl" href="/guide/analysis-troubleshooting/">3 · analysis</a>
                     <a class="nl" href="/guide/glossary/">glossary</a>
+                    <a class="nl" href="/guide/memo/">memo</a>
                 </nav>
             </header>
 
@@ -60,6 +61,7 @@
                         </li>
                     </ol>
                     <a href="/guide/glossary/">Glossary</a>
+                    <a href="/guide/memo/">Cover memo</a>
                 </nav>
 
                 <div class="prose rv" style="--i: 3">
@@ -72,7 +74,7 @@
                             <dt>use it for</dt><dd>Monitoring KV cache utilization, request queues, latency, and server performance</dd>
                             <dt>checked</dt><dd>December 4, 2026</dd>
                         </dl>
-                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Production Metrics page is a reference page in the official vLLM documentation that lists every measurement a running vLLM server reports about itself. It opens with the command to start a server, then lists the general metrics: requests running and waiting, tokens processed, latency <a class="term" href="/guide/glossary/#histogram">histograms</a>, and <a class="term" href="/guide/glossary/#kv-cache">KV cache</a> usage. Later sections cover connector metrics, such as <a class="term" href="/guide/glossary/#nixl">NIXL</a> and HiSparse, which track KV cache data moving between GPUs or between <a class="term" href="/guide/glossary/#cpu">CPU</a> and <a class="term" href="/guide/glossary/#gpu">GPU</a> memory. You can skip those on a single-GPU setup.</p>
+                        <p>The <a class="term" href="/guide/glossary/#vllm">vLLM</a> Production Metrics page is a reference page in the official vLLM documentation that lists every measurement a running vLLM server reports about itself. It opens with the command to start a server, then lists the general metrics: requests running and waiting, tokens processed, latency <a class="term" href="/guide/glossary/#histogram">histograms</a>, and <a class="term" href="/guide/glossary/#kv-cache">KV cache</a> usage. Later sections cover connector metrics, such as <a class="term" href="/guide/glossary/#nixl">NIXL</a> and <a class="term" href="/guide/glossary/#hisparse">HiSparse</a>, which track KV cache data moving between GPUs or between <a class="term" href="/guide/glossary/#cpu">CPU</a> and <a class="term" href="/guide/glossary/#gpu">GPU</a> memory. You can skip those on a single-GPU setup.</p>
                         <p>This page matters because a benchmark tool from Section 1 only sees your server from the outside: it reports how long requests took. The server’s own metrics show what was happening inside at the same moment, such as whether requests were stuck in a queue or the KV cache was full. That is usually what explains a slow result.</p>
                         <h3>Metrics to watch first</h3>
                         <p>The page lists dozens of metrics. Start with these four:</p>
